@@ -1,0 +1,147 @@
+<!DOCTYPE html> 
+<html lang="pt-br"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Cânticos</title> 
+<style> 
+body { 
+font-family: Arial, sans-serif; 
+margin: 0; 
+padding: 0; 
+} 
+.container { 
+padding: 20px; 
+} 
+.musica { 
+margin-bottom: 15px; 
+36 
+padding: 10px; 
+border: 1px solid #ddd; 
+border-radius: 5px; 
+cursor: pointer; 
+} 
+.letra { 
+white-space: pre-wrap; 
+margin-top: 20px; 
+} 
+.botao-voltar { 
+background-color: #4CAF50; 
+color: white; 
+padding: 10px; 
+text-align: center; 
+cursor: pointer; 
+margin-top: 20px; 
+border-radius: 5px; 
+} 
+.botao-voltar:hover { 
+background-color: #45a049; 
+} 
+</style> 
+</head> 
+<body> 
+<div id="telaBusca" class="container"> 
+37 
+<h2>Busca de Músicas</h2> 
+<input type="text" id="buscaInput" placeholder="Buscar por nome ou cantor" 
+oninput="filtrarMusicas()"> 
+<div id="musicasList"></div> 
+</div> 
+<div id="telaLetra" class="container" style="display: none;"> 
+<h2 id="letraTitulo"></h2> 
+<div id="letraMusica" class="letra"></div> 
+<div class="botao-voltar" onclick="voltarTelaBusca()">Voltar</div> 
+</div> 
+<script> 
+const musicas = [ 
+{  
+id: 1,  
+nome: "Meus votos",  
+cantor: "Morada",  
+letra: `Meus Votos 
+MORADA 
+Tudo está pronto 
+Mesa, pão e vinho 
+Lâmpadas acesas 
+Ele vem, Ele vem... 
+(continua...)` 
+38 
+}, 
+{  
+id: 2,  
+nome: "Pra onde iremos?",  
+cantor: "Gabriela Rocha",  
+letra: `Pra Onde Iremos? 
+Gabriela Rocha 
+Pra onde iremos nós? 
+Só Tu tens a vida eterna... 
+(continua...)` 
+}, 
+{  
+id: 3,  
+nome: "Deixa",  
+cantor: "Maria Marçal",  
+letra: `Deixa 
+Maria Marçal 
+Tá ansioso por quê? 
+Você não faz ideia do que estou fazendo... 
+(continua...)` 
+}, 
+{  
+39 
+id: 4,  
+nome: "Primeiro Amor",  
+cantor: "Aline Barros",  
+letra: `Primeiro Amor 
+Aline Barros 
+Quero voltar ao início de tudo... 
+(continua...)` 
+}, 
+{  
+id: 5,  
+nome: "Deus é Deus",  
+cantor: "Delino Marçal",  
+letra: `Deus É Deus 
+Delino Marçal 
+Minha fé não está firmada... 
+(continua...)` 
+} 
+]; 
+function exibirMusicas(musicasFiltradas) { 
+const lista = document.getElementById("musicasList"); 
+lista.innerHTML = ""; 
+musicasFiltradas.forEach(musica => { 
+40 
+const musicaDiv = document.createElement("div"); 
+musicaDiv.className = "musica"; 
+musicaDiv.innerHTML = `<strong>${musica.nome}</strong> - ${musica.cantor}`; 
+musicaDiv.onclick = () => exibirLetra(musica); 
+lista.appendChild(musicaDiv); 
+}); 
+} 
+function filtrarMusicas() { 
+const termoBusca = 
+document.getElementById("buscaInput").value.toLowerCase(); 
+const musicasFiltradas = musicas.filter(musica =>  
+musica.nome.toLowerCase().includes(termoBusca) ||  
+musica.cantor.toLowerCase().includes(termoBusca) 
+); 
+exibirMusicas(musicasFiltradas); 
+} 
+function exibirLetra(musica) { 
+document.getElementById("telaBusca").style.display = "none"; 
+document.getElementById("telaLetra").style.display = "block"; 
+document.getElementById("letraTitulo").textContent = `${musica.nome} - 
+${musica.cantor}`; 
+document.getElementById("letraMusica").textContent = musica.letra; 
+} 
+function voltarTelaBusca() { 
+41 
+document.getElementById("telaBusca").style.display = "block"; 
+document.getElementById("telaLetra").style.display = "none"; 
+} 
+// Exibe todas as músicas na tela inicial ao carregar a página 
+exibirMusicas(musicas); 
+</script> 
+</body> 
+</html> 

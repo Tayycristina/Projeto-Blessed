@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>App de Músicas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f7f7f7;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .form-box, .container, header {
+      width: 90%;
+      max-width: 800px;
+      margin: auto;
+    }
+    .form-box {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input, textarea {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: inherit;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .container {
+      padding: 20px;
+    }
+    h2 {
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    .musica {
+      background-color: #fff;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .musica h3 {
+      color: #4CAF50;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #333;
+      padding: 15px;
+      background-color: #f9f9f9;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      margin-top: 20px;
+    }
+    .admin-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    let musicas = [
+      {
+        id: 1,
+        nome: "Meus votos",
+        cantor: "Morada",
+        letra: "Tudo está pronto...\n(O restante da letra aqui)"
+      },
+      {
+        id: 2,
+        nome: "Pra onde iremos?",
+        cantor: "Gabriela Rocha",
+        letra: "Pra onde iremos nós?...\n(Todo o conteúdo completo da letra)"
+      }
+    ];
+
+    function mostrarMusicas() {
+      const appDiv = document.getElementById('app');
+      appDiv.innerHTML = `
+        <header><div>App de Músicas</div></header>
+        <div class="container">
+          <h2>Escolha uma música</h2>
+          <input type="text" placeholder="Pesquise por música ou cantor..." id="search" onkeyup="filterMusic()" />
+          <div id="musicas-list"></div>
+        </div>
+        <button class="admin-btn" onclick="renderLogin()">ADM</button>
+      `;
+      renderMusicList(musicas);
+    }
+
+    function renderMusicList(lista) {
+      const list = document.getElementById('musicas-list');
+      list.innerHTML = '';
+      lista.forEach(musica => {
+        const musicaDiv = document.createElement('div');
+        musicaDiv.classList.add('musica');
+        musicaDiv.innerHTML = `
+          <h3 onclick="mostrarLetra(${musica.id})">${musica.nome} - ${musica.cantor}</h3>
+        `;
+        list.appendChild(musicaDiv);
+      });
+    }
+
+    function mostrarLetra(id) {
+      const musica = musicas.find(m => m.id === id);
+      const appDiv = document.getElementById('app');
+      appDiv.innerHTML = `
+        <header><div>App de Músicas</div></header>
+        <div class="container">
+          <button onclick="mostrarMusicas()">Voltar</button>
+          <h2>${musica.nome} - ${musica.cantor}</h2>
+          <pre>${musica.letra}</pre>
+        </div>
+      `;
+    }
+
+    function filterMusic() {
+      const searchTerm = document.getElementById('search').value.toLowerCase();
+      const filtered = musicas.filter(m =>
+        m.nome.toLowerCase().includes(searchTerm) ||
+        m.cantor.toLowerCase().includes(searchTerm)
+      );
+      renderMusicList(filtered);
+    }
+
+    function renderLogin() {
+      const appDiv = document.getElementById('app');
+      appDiv.innerHTML = `
+        <div class="form-box">
+          <h2>Login do Administrador</h2>
+          <input type="text" placeholder="CPF" />
+          <input type="password" placeholder="Senha" />
+          <button onclick="renderCadastro()">Entrar</button>
+        </div>
+      `;
+    }
+
+    function renderCadastro() {
+      const appDiv = document.getElementById('app');
+      appDiv.innerHTML = `
+        <div class="form-box">
+          <h2>Cadastro de Música</h2>
+          <input type="text" id="nomeCantor" placeholder="Nome do Cantor" />
+          <input type="text" id="nomeMusica" placeholder="Nome da Música" />
+          <textarea id="letraMusica" rows="6" placeholder="Letra da Música"></textarea>
+          <button onclick="cadastrarMusica()">Cadastrar</button>
+          <button onclick="mostrarMusicas()">Voltar</button>
+        </div>
+      `;
+    }
+
+    function cadastrarMusica() {
+      const nomeCantor = document.getElementById('nomeCantor').value.trim();
+      const nomeMusica = document.getElementById('nomeMusica').value.trim();
+      const letraMusica = document.getElementById('letraMusica').value.trim();
+
+      if (nomeCantor && nomeMusica && letraMusica) {
+        const novaMusica = {
+          id: musicas.length + 1,
+          cantor: nomeCantor,
+          nome: nomeMusica,
+          letra: letraMusica
+        };
+        musicas.push(novaMusica);
+        alert("Música cadastrada com sucesso!");
+        mostrarMusicas();
+      } else {
+        alert("Por favor, preencha todos os campos.");
+      }
+    }
+
+    mostrarMusicas();
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html> 
+<html lang="pt-br"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Login - Canticos</title> 
+<link rel="stylesheet" href="style.css"> 
+</head> 
+<body> 
+34 
+<div class="form-box"> 
+<h1>Login</h1> 
+<form id="loginForm"> 
+<input type="text" id="username" placeholder="Digite seu nome" required> 
+<input type="password" id="password" placeholder="Digite sua senha" required> 
+<button type="submit">Entrar</button> 
+</form> 
+</div> 
+<script> 
+// Função de login 
+document.getElementById('loginForm').addEventListener('submit', function(event) 
+{ 
+event.preventDefault(); 
+const username = document.getElementById('username').value; 
+const password = document.getElementById('password').value; 
+// Verificação simples para login (você pode melhorar isso com um backend) 
+if (username && password) { 
+localStorage.setItem('username', username);  // Armazena o nome do usuário 
+no localStorage 
+window.location.href = 'index.html';  // Redireciona para a página principal 
+} else { 
+alert('Por favor, preencha todos os campos!'); 
+} 
+}); 
+</script> 
+35 
+</body> 
+</html> 
